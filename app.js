@@ -4,6 +4,7 @@ const express = require('express');
 const exphbs = require('express-handlebars');
 const methodOverride = require('method-override');
 const sequelize = require('./config/bd');
+require('./models/relacionamentosModels');
 
 const app = express();
 
