@@ -19,6 +19,12 @@ app.engine('handlebars', exphbs.engine({
   helpers: {
     eq: function (v1, v2) {
       return v1 == v2;
+    },
+    moeda: function (valor) {
+      return Number(valor).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      });
     }
   }
 }));

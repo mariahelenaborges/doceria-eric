@@ -1,0 +1,44 @@
+<h1 class="h3 mb-3">Novo produto</h1>
+
+{{#if categorias.length}}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form action="/produtos" method="POST">
+
+        <div class="mb-3">
+          <label for="nome" class="form-label">Nome</label>
+          <input type="text" class="form-control" id="nome" name="nome" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="preco" class="form-label">Preço (R$)</label>
+          <input type="number" step="0.01" min="0" class="form-control" id="preco" name="preco" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="categoriaId" class="form-label">Categoria</label>
+          <select class="form-select" id="categoriaId" name="categoriaId" required>
+            <option value="">Selecione...</option>
+            {{#each categorias}}
+              <option value="{{this.id}}">{{this.nome}}</option>
+            {{/each}}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="descricao" class="form-label">Descrição</label>
+          <textarea class="form-control" id="descricao" name="descricao" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="/produtos" class="btn btn-outline-secondary">Cancelar</a>
+
+      </form>
+    </div>
+  </div>
+{{else}}
+  <div class="alert alert-warning">
+    Você precisa ter pelo menos uma categoria para cadastrar produtos.
+    <a href="/categorias/cadastrar" class="alert-link">Cadastrar categoria</a>
+  </div>
+{{/if}}
