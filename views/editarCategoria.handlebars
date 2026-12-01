@@ -1,0 +1,22 @@
+<h1 class="h3 mb-3">Editar categoria</h1>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form action="/categorias/{{categoria.id}}?_method=PUT" method="POST">
+
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome</label>
+        <input type="text" class="form-control" id="nome" name="nome" value="{{categoria.nome}}" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="descricao" class="form-label">Descrição</label>
+        <textarea class="form-control" id="descricao" name="descricao" rows="3">{{categoria.descricao}}</textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar alterações</button>
+      <a href="/categorias" class="btn btn-outline-secondary">Cancelar</a>
+
+    </form>
+  </div>
+</div>
