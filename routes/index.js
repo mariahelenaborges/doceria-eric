@@ -167,4 +167,77 @@ router.delete('/produtos/:id', async (req, res) => {
   res.redirect('/produtos');
 });
 
+//clientes
+
+router.get('/clientes', async (req, res) => {
+  const clientes = await Cliente.findAll({
+    order: [['nome', 'ASC']],
+    raw: true
+  });
+
+  res.render('clientes', { titulo: 'Clientes', clientes });
+});
+
+
+router.get('/clientes/cadastrar', (req, res) => {
+  res.render('cadastrarCliente', { titulo: 'Novo cliente' });
+});
+
+
+router.post('/clientes', async (req, res) => {
+  const nome = req.body.nome;
+  const telefone = req.body.telefone;
+  const email = req.body.email;
+
+  await Cliente.create({
+    nome: nome,
+    telefone: telefone,
+    email: email
+  });
+
+  res.redirect('/clientes');
+});
+
+router.get('/clientes/:id/editar', async (req, res) => {
+  const id = req.params.id;
+
+  const cliente = await Cliente.findByPk(id, { raw: true });
+
+  if (!cliente) {
+    return res.redirect('/clientes');
+  }
+
+  res.render('editarCliente', { titulo: 'Editar cliente', cliente });
+});
+
+router.put('/clientes/:id', async (req, res) => {
+  const id = req.params.id;
+  const nome = req.body.nome;
+  const telefone = req.body.telefone;
+  const email = req.body.email;
+
+  const cliente = await Cliente.findByPk(id);
+
+  if (cliente) {
+    cliente.nome = nome;
+    cliente.telefone = telefone;
+    cliente.email = email;
+    await cliente.save();
+  }
+
+  res.redirect('/clientes');
+});
+
+
+router.delete('/clientes/:id', async (req, res) => {
+  const id = req.params.id;
+
+  const cliente = await Cliente.findByPk(id);
+
+  if (cliente) {
+    await cliente.destroy();
+  }
+
+  res.redirect('/clientes');
+});
 module.exports = router;

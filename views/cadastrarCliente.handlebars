@@ -1,0 +1,27 @@
+<h1 class="h3 mb-3">Novo cliente</h1>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form action="/clientes" method="POST">
+
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome</label>
+        <input type="text" class="form-control" id="nome" name="nome" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="telefone" class="form-label">Telefone</label>
+        <input type="text" class="form-control" id="telefone" name="telefone" placeholder="(81) 99999-9999">
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">E-mail</label>
+        <input type="email" class="form-control" id="email" name="email">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar</button>
+      <a href="/clientes" class="btn btn-outline-secondary">Cancelar</a>
+
+    </form>
+  </div>
+</div>
