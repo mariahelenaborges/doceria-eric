@@ -13,7 +13,7 @@ router.use(autenticado);
 router.get('/', (req, res) => {
   res.render('home', { titulo: 'Início' });
 });
-
+//lista os produtos e etc
 router.get('/categorias', async (req, res) => {
   const categorias = await Categoria.findAll({
     order: [['nome', 'ASC']],
@@ -22,11 +22,11 @@ router.get('/categorias', async (req, res) => {
 
   res.render('categorias', { titulo: 'Categorias', categorias });
 });
-
+//so mostra o forms
 router.get('/categorias/cadastrar', (req, res) => {
   res.render('cadastrarCategoria', { titulo: 'Nova categoria' });
 });
-
+//salva uma nova
 router.post('/categorias', async (req, res) => {
   const nome = req.body.nome;
   const descricao = req.body.descricao;
@@ -38,7 +38,7 @@ router.post('/categorias', async (req, res) => {
 
   res.redirect('/categorias');
 });
-
+// o form ja ta preenchido aq
 router.get('/categorias/:id/editar', async (req, res) => {
   const id = req.params.id;
 
@@ -50,7 +50,7 @@ router.get('/categorias/:id/editar', async (req, res) => {
 
   res.render('editarCategoria', { titulo: 'Editar categoria', categoria });
 });
-
+//permite salvar e editar
 router.put('/categorias/:id', async (req, res) => {
   const id = req.params.id;
   const nome = req.body.nome;

@@ -1,8 +1,8 @@
-require('dotenv').config();
+require('dotenv').config(); //carrega o env
 
 const express = require('express');
 const exphbs = require('express-handlebars');
-const methodOverride = require('method-override');
+const methodOverride = require('method-override'); //esses 3 importam framework
 const sequelize = require('./config/bd');
 
 require('./models/relacionamentosModels');
@@ -10,18 +10,18 @@ require('./models/relacionamentosModels');
 const session = require('express-session');
 const sessionStore = require('./config/bdSessao');
 const passport = require('./config/passport');
-
+//o login ja fica registrado p n dr dnv
 const app = express();
 
-
-app.use(methodOverride('_method'));
-app.use(express.urlencoded({ extended: true }));
+//registra os midlewares q botamos antes
+app.use(methodOverride('_method')); //html - get e post ent permite put e delete
+app.use(express.urlencoded({ extended: true })); //faz o coneudo dos forms aparecerem req.body
 app.use(express.json());
 
 
 app.engine('handlebars', exphbs.engine({
   defaultLayout: 'main',
-  helpers: {
+  helpers: { //compara os valores p moeda
     eq: function (v1, v2) {
       return v1 == v2;
     },
@@ -34,29 +34,29 @@ app.engine('handlebars', exphbs.engine({
   }
 }));
 app.set('view engine', 'handlebars');
-
+//configura a parte q deixa o user cadastrado em tds as tela
 
 app.use(session({
-  name: 'sid',
+  name: 'sid', //nome do cookie:3
   store: sessionStore,
   secret: process.env.SESSION_SECRET,
-  resave: false,
-  saveUninitialized: false,
+  resave: false, //se uma sessao n mudou, n regrava
+  saveUninitialized: false, //n cria sessao de qm n fez login ainda
   cookie: {
-    httpOnly: true,
-    maxAge: 1000 * 60 * 60 * 24,
-    sameSite: 'lax'
+    httpOnly: true, //js n le o cookie, facilita segurnaca
+    maxAge: 1000 * 60 * 60 * 24, //24h (lembrandi, ta tudo em milissegundos)
+    sameSite: 'lax' //evita q otras requisiçoes atraoaplhem
   }
 }));
 
 
 app.use(passport.initialize());
 app.use(passport.session());
-
+//inicializa o passaporte, depois pq dpeende do session
 
 app.use((req, res, next) => {
   res.locals.usuario = req.user || null;
-  next();
+  next(); //libera p prox passo
 });
 
 

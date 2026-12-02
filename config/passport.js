@@ -50,4 +50,5 @@ passport.deserializeUser(async (id, done) => {
   }
 });
 
+//tipo pulseira de show;-;
 module.exports = passport;
