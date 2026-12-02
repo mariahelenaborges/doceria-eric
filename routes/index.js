@@ -5,6 +5,11 @@ const Categoria = require('../models/categoria.model');
 const Produto = require('../models/produto.model');
 const Cliente = require('../models/cliente.model');
 
+
+const { autenticado } = require('../middlewares/auth');
+
+router.use(autenticado);
+
 router.get('/', (req, res) => {
   res.render('home', { titulo: 'Início' });
 });
