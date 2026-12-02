@@ -1,0 +1,51 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-3 text-center">Criar conta</h1>
+
+        {{#if erro}}
+          <div class="alert alert-danger">{{erro}}</div>
+        {{/if}}
+
+        <form action="/cadastro" method="POST">
+
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" class="form-control" id="nome" name="nome" value="{{dados.nome}}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="email" class="form-control" id="email" name="email" value="{{dados.email}}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="senha" class="form-label">Senha</label>
+            <input type="password" class="form-control" id="senha" name="senha" minlength="6" required>
+            <div class="form-text">Mínimo de 6 caracteres.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="telefone" class="form-label">Telefone</label>
+            <input type="text" class="form-control" id="telefone" name="telefone" value="{{dados.telefone}}" placeholder="(81) 99999-9999">
+          </div>
+
+          <div class="mb-3">
+            <label for="cargo" class="form-label">Cargo</label>
+            <input type="text" class="form-control" id="cargo" name="cargo" value="{{dados.cargo}}" placeholder="Ex.: Confeiteira, Atendente">
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Cadastrar</button>
+
+        </form>
+
+        <p class="text-center mt-3 mb-0">
+          Já tem conta? <a href="/login">Entrar</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>

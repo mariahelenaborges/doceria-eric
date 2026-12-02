@@ -1,28 +1,40 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-<div class="container">
-<a class="navbar-brand" href="/">
-<i class="fa-solid fa-cake-candles"></i> Doceria
-</a>
-<button class="navbar-toggler" type="button" data-bstoggle="collapse" data-bs-target="#menu">
-<span class="navbar-toggler-icon"></span>
-</button>
-<div class="collapse navbar-collapse" id="menu">
-<ul class="navbar-nav me-auto">
-    <li class="nav-item">
-      <a class="nav-link" href="/">Início</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" href="/categorias">Categorias</a>
-    </li>
-    <li class="nav-item">
-          <a class="nav-link" href="/produtos">Produtos</a>
-        </li>
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <i class="fa-solid fa-cake-candles"></i> Doceria
+    </a>
 
-    <li class="nav-item">
-        <a class="nav-link" href="/clientes">Clientes</a>
-    </li>
+    {{#if usuario}}
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-</ul>
-</div>
-</div>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/categorias">Categorias</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/produtos">Produtos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/clientes">Clientes</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center text-white">
+          <span class="me-3">
+            <i class="fa-solid fa-user"></i> {{usuario.nome}}
+          </span>
+
+          <form action="/logout" method="POST" class="mb-0">
+            <button type="submit" class="btn btn-sm btn-outline-light">Sair</button>
+          </form>
+        </div>
+      </div>
+    {{/if}}
+  </div>
 </nav>
