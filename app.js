@@ -10,6 +10,7 @@ require('./models/relacionamentosModels');
 const session = require('express-session');
 const sessionStore = require('./config/bdSessao');
 const passport = require('./config/passport');
+const { PERMISSOES } = require('./config/cargos');
 
 const app = express();
 
@@ -25,14 +26,21 @@ app.engine('handlebars', exphbs.engine({
     eq: function (v1, v2) {
       return v1 == v2;
     },
-    moeda: function (valor) {
+        moeda: function (valor) {
       return Number(valor).toLocaleString('pt-BR', {
         style: 'currency',
         currency: 'BRL'
       });
-    }
+    },
+    dataBR: function (data) {
+      if (!data) {
+        return '';
+      }
+      const [ano, mes, dia] = String(data).split('-');
+      return `${dia}/${mes}/${ano}`;
+     } }
   }
-}));
+));
 app.set('view engine', 'handlebars');
 
 
@@ -54,12 +62,24 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 
+// Deixa o usuário logado e as permissões disponíveis em todas as views
 app.use((req, res, next) => {
   res.locals.usuario = req.user || null;
+
+  const pode = {};
+
+  if (req.user) {
+    Object.keys(PERMISSOES).forEach((modulo) => {
+      pode[modulo] = PERMISSOES[modulo].includes(req.user.cargo);
+    });
+  }
+
+  res.locals.pode = pode;
   next();
 });
 
-
+// Rotas (a api e a autenticação vêm ANTES das protegidas)
+app.use('/api', require('./routes/api'));
 app.use('/', require('./routes/auth'));
 app.use('/', require('./routes/index'));
 

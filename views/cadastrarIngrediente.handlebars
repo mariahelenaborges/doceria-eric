@@ -1,0 +1,27 @@
+<h1 class="h3 mb-3">Novo ingrediente</h1>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form action="/ingredientes" method="POST">
+
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome</label>
+        <input type="text" class="form-control" id="nome" name="nome" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="unidadeMedida" class="form-label">Unidade de medida</label>
+        <input type="text" class="form-control" id="unidadeMedida" name="unidadeMedida" placeholder="kg, g, L, ml, unidade" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="quantidadeEstoque" class="form-label">Quantidade em estoque</label>
+        <input type="number" step="0.01" min="0" class="form-control" id="quantidadeEstoque" name="quantidadeEstoque" value="0">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar</button>
+      <a href="/ingredientes" class="btn btn-outline-secondary">Cancelar</a>
+
+    </form>
+  </div>
+</div>

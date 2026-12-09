@@ -1,0 +1,51 @@
+<h1 class="h3 mb-3">Editar pedido</h1>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form action="/pedidos/{{pedido.id}}?_method=PUT" method="POST">
+
+      <div class="mb-3">
+        <label for="clienteId" class="form-label">Cliente</label>
+        <select class="form-select" id="clienteId" name="clienteId" required>
+          <option value="">Selecione...</option>
+          {{#each clientes}}
+            <option value="{{this.id}}" {{#if (eq this.id ../pedido.clienteId)}}selected{{/if}}>
+              {{this.nome}}
+            </option>
+          {{/each}}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="data" class="form-label">Data</label>
+        <input type="date" class="form-control" id="data" name="data" value="{{pedido.data}}" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="status" class="form-label">Status</label>
+        <select class="form-select" id="status" name="status" required>
+          <option value="Pendente" {{#if (eq pedido.status 'Pendente')}}selected{{/if}}>Pendente</option>
+          <option value="Em preparo" {{#if (eq pedido.status 'Em preparo')}}selected{{/if}}>Em preparo</option>
+          <option value="Entregue" {{#if (eq pedido.status 'Entregue')}}selected{{/if}}>Entregue</option>
+          <option value="Cancelado" {{#if (eq pedido.status 'Cancelado')}}selected{{/if}}>Cancelado</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="produtos" class="form-label">Produtos</label>
+        <select class="form-select" id="produtos" name="produtos" multiple size="6" required>
+          {{#each produtos}}
+            <option value="{{this.id}}" {{#if this.selecionado}}selected{{/if}}>
+              {{this.nome}} - {{moeda this.preco}}
+            </option>
+          {{/each}}
+        </select>
+        <div class="form-text">Segure Ctrl para marcar mais de um. O valor total é recalculado ao salvar.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar alterações</button>
+      <a href="/pedidos" class="btn btn-outline-secondary">Cancelar</a>
+
+    </form>
+  </div>
+</div>

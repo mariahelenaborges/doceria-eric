@@ -1,0 +1,66 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Pedidos</h1>
+  <a href="/pedidos/cadastrar" class="btn btn-primary">
+    <i class="fa-solid fa-plus"></i> Novo pedido
+  </a>
+</div>
+
+{{#if pedidos.length}}
+  <div class="card shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Data</th>
+          <th>Cliente</th>
+          <th>Produtos</th>
+          <th>Status</th>
+          <th>Valor total</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each pedidos}}
+          <tr>
+            <td>{{dataBR this.data}}</td>
+            <td>
+              {{#if this.cliente.nome}}
+                {{this.cliente.nome}}
+              {{else}}
+                <span class="text-muted">Sem cliente</span>
+              {{/if}}
+            </td>
+            <td>
+              {{#each this.produtos}}
+                <span class="badge bg-light text-dark border">{{this.nome}}</span>
+              {{else}}
+                <span class="text-muted">Sem produtos</span>
+              {{/each}}
+            </td>
+            <td>
+              <span class="badge {{#if (eq this.status 'Entregue')}}bg-success{{else if (eq this.status 'Cancelado')}}bg-danger{{else if (eq this.status 'Em preparo')}}bg-warning text-dark{{else}}bg-secondary{{/if}}">
+                {{this.status}}
+              </span>
+            </td>
+            <td>{{moeda this.valorTotal}}</td>
+            <td class="text-end">
+              <a href="/pedidos/{{this.id}}/editar" class="btn btn-sm btn-outline-secondary">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </a>
+
+              <form action="/pedidos/{{this.id}}?_method=DELETE" method="POST" class="d-inline"
+                    onsubmit="return confirm('Deseja realmente excluir este pedido?');">
+                <button type="submit" class="btn btn-sm btn-outline-danger">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <div class="alert alert-info">
+    Nenhum pedido cadastrado ainda.
+  </div>
+{{/if}}

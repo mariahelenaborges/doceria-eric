@@ -1,6 +1,7 @@
 const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
 const bcrypt = require('bcrypt');
+const Perfil = require('../models/perfil.model');
 
 const Usuario = require('../models/usuario.model');
 
@@ -42,9 +43,19 @@ passport.deserializeUser(async (id, done) => {
   try {
     const usuario = await Usuario.findByPk(id, {
       attributes: ['id', 'nome', 'email'],
-      raw: true
+      include: [{ model: Perfil, as: 'perfil', attributes: ['cargo'] }]
     });
-    done(null, usuario || false);
+
+    if (!usuario) {
+      return done(null, false);
+    }
+
+    done(null, {
+      id: usuario.id,
+      nome: usuario.nome,
+      email: usuario.email,
+      cargo: usuario.perfil ? usuario.perfil.cargo : null
+    });
   } catch (erro) {
     done(erro);
   }

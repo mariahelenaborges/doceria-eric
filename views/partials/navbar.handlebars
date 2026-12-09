@@ -14,20 +14,44 @@
           <li class="nav-item">
             <a class="nav-link" href="/">Início</a>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/categorias">Categorias</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/produtos">Produtos</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/clientes">Clientes</a>
-          </li>
+
+          {{#if pode.categorias}}
+            <li class="nav-item">
+              <a class="nav-link" href="/categorias">Categorias</a>
+            </li>
+          {{/if}}
+
+          {{#if pode.produtos}}
+            <li class="nav-item">
+              <a class="nav-link" href="/produtos">Produtos</a>
+            </li>
+          {{/if}}
+
+          {{#if pode.ingredientes}}
+            <li class="nav-item">
+              <a class="nav-link" href="/ingredientes">Ingredientes</a>
+            </li>
+          {{/if}}
+
+          {{#if pode.clientes}}
+            <li class="nav-item">
+              <a class="nav-link" href="/clientes">Clientes</a>
+            </li>
+          {{/if}}
+
+          {{#if pode.pedidos}}
+            <li class="nav-item">
+              <a class="nav-link" href="/pedidos">Pedidos</a>
+            </li>
+          {{/if}}
         </ul>
 
         <div class="d-flex align-items-center text-white">
           <span class="me-3">
             <i class="fa-solid fa-user"></i> {{usuario.nome}}
+            {{#if usuario.cargo}}
+              <span class="badge bg-secondary">{{usuario.cargo}}</span>
+            {{/if}}
           </span>
 
           <form action="/logout" method="POST" class="mb-0">

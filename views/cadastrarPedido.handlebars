@@ -1,0 +1,54 @@
+<h1 class="h3 mb-3">Novo pedido</h1>
+
+{{#if clientes.length}}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form action="/pedidos" method="POST">
+
+        <div class="mb-3">
+          <label for="clienteId" class="form-label">Cliente</label>
+          <select class="form-select" id="clienteId" name="clienteId" required>
+            <option value="">Selecione...</option>
+            {{#each clientes}}
+              <option value="{{this.id}}">{{this.nome}}</option>
+            {{/each}}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="data" class="form-label">Data</label>
+          <input type="date" class="form-control" id="data" name="data" value="{{hoje}}" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="status" class="form-label">Status</label>
+          <select class="form-select" id="status" name="status" required>
+            <option value="Pendente">Pendente</option>
+            <option value="Em preparo">Em preparo</option>
+            <option value="Entregue">Entregue</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="produtos" class="form-label">Produtos</label>
+          <select class="form-select" id="produtos" name="produtos" multiple size="6" required>
+            {{#each produtos}}
+              <option value="{{this.id}}">{{this.nome}} - {{moeda this.preco}}</option>
+            {{/each}}
+          </select>
+          <div class="form-text">Segure Ctrl para marcar mais de um. O valor total é calculado automaticamente.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="/pedidos" class="btn btn-outline-secondary">Cancelar</a>
+
+      </form>
+    </div>
+  </div>
+{{else}}
+  <div class="alert alert-warning">
+    Você precisa ter pelo menos um cliente para cadastrar pedidos.
+    <a href="/clientes/cadastrar" class="alert-link">Cadastrar cliente</a>
+  </div>
+{{/if}}

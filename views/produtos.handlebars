@@ -13,6 +13,7 @@
           <th>Nome</th>
           <th>Categoria</th>
           <th>Preço</th>
+          <th>Ingredientes</th>
           <th>Descrição</th>
           <th class="text-end">Ações</th>
         </tr>
@@ -29,6 +30,13 @@
               {{/if}}
             </td>
             <td>{{moeda this.preco}}</td>
+            <td>
+              {{#each this.ingredientes}}
+                <span class="badge bg-light text-dark border">{{this.nome}}</span>
+              {{else}}
+                <span class="text-muted">Sem ingredientes</span>
+              {{/each}}
+            </td>
             <td>{{this.descricao}}</td>
             <td class="text-end">
               <a href="/produtos/{{this.id}}/editar" class="btn btn-sm btn-outline-secondary">

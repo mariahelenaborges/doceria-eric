@@ -32,10 +32,16 @@
             <input type="text" class="form-control" id="telefone" name="telefone" value="{{dados.telefone}}" placeholder="(81) 99999-9999">
           </div>
 
-          <div class="mb-3">
+                    <div class="mb-3">
             <label for="cargo" class="form-label">Cargo</label>
-            <input type="text" class="form-control" id="cargo" name="cargo" value="{{dados.cargo}}" placeholder="Ex.: Confeiteira, Atendente">
+            <select class="form-select" id="cargo" name="cargo" required>
+              <option value="">Selecione...</option>
+              {{#each cargos}}
+                <option value="{{this}}" {{#if (eq this ../dados.cargo)}}selected{{/if}}>{{this}}</option>
+              {{/each}}
+            </select>
           </div>
+
 
           <button type="submit" class="btn btn-primary w-100">Cadastrar</button>
 
