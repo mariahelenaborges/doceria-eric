@@ -5,7 +5,9 @@ const bcrypt = require('bcrypt');
 const passport = require('../config/passport');
 const Usuario = require('../models/usuario.model');
 const { naoAutenticado } = require('../middlewares/auth');
+const { CARGOS } = require('../config/cargos');
 
+const cargosCadastraveis = [CARGOS.CONFEITEIRO, CARGOS.ATENDENTE];
 
 router.get('/login', naoAutenticado, (req, res) => {
   res.render('login', {
@@ -40,9 +42,9 @@ router.post('/login', (req, res, next) => {
 
 
 router.get('/cadastro', naoAutenticado, (req, res) => {
-  res.render('cadastro', { titulo: 'Cadastro' });
-});
-
+  res.render('cadastro', { titulo: 'Cadastro', cargos: 
+    cargosCadastraveis });  
+  });
 
 router.post('/cadastro', naoAutenticado, async (req, res) => {
   const nome = req.body.nome;
@@ -51,14 +53,25 @@ router.post('/cadastro', naoAutenticado, async (req, res) => {
   const telefone = req.body.telefone;
   const cargo = req.body.cargo;
 
+  const dados = { nome, email, telefone, cargo };
+  
   try {
-    const emailJaExiste = await Usuario.findOne({ where: { email: email } });
+    if (!cargosCadastraveis.includes(cargo)) {
+      return res.render('cadastro', {
+        titulo: 'Cadastro',
+        erro: 'Escolha um cargo válido',
+        dados: dados,
+        cargos: cargosCadastraveis
+      });
+    }
 
+    const emailJaExiste = await Usuario.findOne({ where: { email: email } });
     if (emailJaExiste) {
       return res.render('cadastro', {
         titulo: 'Cadastro',
         erro: 'Este e-mail já está cadastrado',
-        dados: { nome, email, telefone, cargo }
+        dados: dados,
+        cargos: cargosCadastraveis
       });
     }
 
@@ -82,10 +95,10 @@ router.post('/cadastro', naoAutenticado, async (req, res) => {
     res.render('cadastro', {
       titulo: 'Cadastro',
       erro: 'Não foi possível concluir o cadastro. Tente novamente.',
-      dados: { nome, email, telefone, cargo }
+      dados: dados, cargos: cargosCadastraveis
     });
   }
-});
+    });
 
 
 router.post('/logout', (req, res, next) => {

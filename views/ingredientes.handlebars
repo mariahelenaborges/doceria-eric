@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Ingredientes</h1>
+  <a href="/ingredientes/cadastrar" class="btn btn-primary">
+    <i class="fa-solid fa-plus"></i> Novo ingrediente
+  </a>
+</div>
+
+{{#if ingredientes.length}}
+  <div class="card shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Nome</th>
+          <th>Unidade</th>
+          <th>Estoque</th>
+          <th>Usado em</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each ingredientes}}
+          <tr>
+            <td>{{this.nome}}</td>
+            <td>{{this.unidadeMedida}}</td>
+            <td>{{this.quantidadeEstoque}}</td>
+            <td>
+              {{#each this.produtos}}
+                <span class="badge bg-secondary">{{this.nome}}</span>
+              {{else}}
+                <span class="text-muted">Nenhum produto</span>
+              {{/each}}
+            </td>
+            <td class="text-end">
+              <a href="/ingredientes/{{this.id}}/editar" class="btn btn-sm btn-outline-secondary">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </a>
+
+              <form action="/ingredientes/{{this.id}}?_method=DELETE" method="POST" class="d-inline"
+                    onsubmit="return confirm('Deseja realmente excluir este ingrediente?');">
+                <button type="submit" class="btn btn-sm btn-outline-danger">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+{{else}}
+  <div class="alert alert-info">
+    Nenhum ingrediente cadastrado ainda.
+  </div>
+{{/if}}

@@ -27,6 +27,18 @@
       </div>
 
       <div class="mb-3">
+        <label for="ingredientes" class="form-label">Ingredientes</label>
+        <select class="form-select" id="ingredientes" name="ingredientes" multiple size="5">
+          {{#each ingredientes}}
+            <option value="{{this.id}}" {{#if this.selecionado}}selected{{/if}}>
+              {{this.nome}} ({{this.unidadeMedida}})
+            </option>
+          {{/each}}
+        </select>
+        <div class="form-text">Segure Ctrl para marcar mais de um.</div>
+      </div>
+
+      <div class="mb-3">
         <label for="descricao" class="form-label">Descrição</label>
         <textarea class="form-control" id="descricao" name="descricao" rows="3">{{produto.descricao}}</textarea>
       </div>
